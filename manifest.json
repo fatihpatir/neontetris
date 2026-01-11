@@ -1,0 +1,17 @@
+{
+  "name": "NEON TETRIS Premium",
+  "short_name": "NEON Tetris",
+  "description": "Premium glassmorphic Tetris experience",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0d12",
+  "theme_color": "#00f2ff",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

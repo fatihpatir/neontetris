@@ -1,0 +1,651 @@
+:root {
+    --bg-color: #0b0b0f;
+    --panel-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-color: #00f2ff;
+    --accent-rgb: 0, 242, 255;
+    --text-color: #e0e0e6;
+    --neon-blue: #00f2ff;
+    --neon-purple: #bc13fe;
+    --neon-pink: #ff00de;
+    --neon-green: #39ff14;
+    --neon-gold: #ffcc00;
+}
+
+[data-theme="cyber"] {
+    --accent-color: #ff00de;
+    --accent-rgb: 255, 0, 222;
+    --neon-blue: #ff00de;
+}
+
+[data-theme="emerald"] {
+    --accent-color: #39ff14;
+    --accent-rgb: 57, 255, 20;
+    --neon-blue: #39ff14;
+}
+
+[data-theme="gold"] {
+    --accent-color: #ffcc00;
+    --accent-rgb: 255, 204, 0;
+    --neon-blue: #ffcc00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image:
+        radial-gradient(circle at 10% 10%, rgba(var(--accent-rgb), 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(188, 19, 254, 0.15) 0%, transparent 40%);
+}
+
+#app-container {
+    width: 100%;
+    max-width: 650px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) 8px env(safe-area-inset-bottom) 8px;
+}
+
+#top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    margin-top: 5px;
+    border-radius: 12px;
+    z-index: 1000;
+    position: relative;
+}
+
+.title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+    line-height: 1;
+}
+
+.subtitle {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--neon-blue);
+    opacity: 0.7;
+    margin-top: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.highlight {
+    color: var(--neon-blue);
+}
+
+#game-arena {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+    min-height: 0;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+#sidebar-left {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.stat-box {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 8px 4px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+}
+
+.label {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.value {
+    font-size: 1.0rem;
+    font-weight: 800;
+    color: var(--neon-blue);
+    letter-spacing: 1px;
+}
+
+#game-board-container {
+    flex: 1;
+    position: relative;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-canvas {
+    max-height: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+#next-preview-box {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px 2px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+}
+
+#next-canvas {
+    width: 100%;
+    height: 40px;
+}
+
+/* Controls Layout - Cyberpad Style */
+#controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px 15px 30px 15px;
+    /* More bottom padding for Safe Area */
+    height: auto;
+    min-height: 160px;
+    /* Ensure height */
+    pointer-events: none;
+    z-index: 100;
+    margin-top: -10px;
+    width: 100%;
+}
+
+.ctrl-cluster {
+    display: flex;
+    pointer-events: auto;
+}
+
+#left-cluster {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    gap: 15px;
+    align-items: center;
+    justify-items: center;
+}
+
+/* Positioning for D-Pad feel */
+#ctrl-left {
+    grid-column: 1;
+    grid-row: 1;
+    transform: none;
+}
+
+#ctrl-right {
+    grid-column: 2;
+    grid-row: 1;
+    transform: none;
+}
+
+#ctrl-down {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    transform: none;
+    /* Reset specific styles */
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.move-row {
+    display: contents;
+}
+
+/* Remove old wrapper behavior */
+
+#right-cluster {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 25px;
+    padding-bottom: 20px;
+    /* Align with D-pad */
+}
+
+/* 3D Cyber Buttons - Enhanced */
+.ctrl-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    background: linear-gradient(145deg, #1e1e26, #0b0b0f);
+    box-shadow:
+        0 6px 0 #000,
+        0 8px 15px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.ctrl-btn:active,
+.ctrl-btn.active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #000,
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        inset 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Specific Colors - 3D Neon Glows */
+#ctrl-left,
+#ctrl-right,
+#ctrl-down {
+    background: linear-gradient(180deg, rgba(0, 242, 255, 0.15), rgba(0, 242, 255, 0.05));
+    border: 2px solid rgba(0, 242, 255, 0.4);
+    color: #00f2ff;
+    box-shadow:
+        0 6px 0 rgba(0, 242, 255, 0.3),
+        0 10px 20px rgba(0, 0, 0, 0.4),
+        inset 0 0 15px rgba(0, 242, 255, 0.1);
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.8);
+}
+
+#ctrl-left:active,
+#ctrl-right:active,
+#ctrl-down:active {
+    box-shadow:
+        0 2px 0 rgba(0, 242, 255, 0.3),
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(0, 242, 255, 0.2);
+    border-color: rgba(0, 242, 255, 0.6);
+}
+
+#ctrl-rotate {
+    background: linear-gradient(180deg, rgba(188, 19, 254, 0.15), rgba(188, 19, 254, 0.05));
+    border: 2px solid rgba(188, 19, 254, 0.4);
+    color: #bc13fe;
+    box-shadow:
+        0 6px 0 rgba(188, 19, 254, 0.3),
+        0 10px 20px rgba(0, 0, 0, 0.4),
+        inset 0 0 15px rgba(188, 19, 254, 0.1);
+    text-shadow: 0 0 15px rgba(188, 19, 254, 0.8);
+    width: 85px;
+    height: 85px;
+    font-size: 2.2rem;
+}
+
+#ctrl-rotate:active {
+    box-shadow:
+        0 2px 0 rgba(188, 19, 254, 0.3),
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(188, 19, 254, 0.2);
+    border-color: rgba(188, 19, 254, 0.6);
+}
+
+#ctrl-drop {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255, 204, 0, 0.1);
+    border: 1px solid rgba(255, 204, 0, 0.5);
+    color: var(--neon-gold);
+}
+
+/* Modals & UI Components */
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: white;
+    cursor: pointer;
+    text-shadow: 0 0 5px var(--accent-color);
+    transition: transform 0.1s;
+    z-index: 50;
+    /* Ensure clickable */
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+}
+
+.glass-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.3);
+    border-color: var(--accent-color);
+}
+
+.glass-button:active {
+    transform: translateY(1px);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.glass-button.large {
+    font-size: 1.4rem;
+    padding: 18px 45px;
+    margin-top: 20px;
+    width: auto;
+    min-width: 200px;
+    border-width: 2px;
+}
+
+.modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 340px;
+    padding: 30px;
+    border-radius: 20px;
+    z-index: 100;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#overlay,
+#start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Header Layout */
+.header-right {
+    display: flex;
+    gap: 10px;
+}
+
+#paused-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 20;
+}
+
+/* Elegant Info Modal */
+.minimal-info {
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.dev-card-elegant {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dev-info-center {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dev-name-large {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+
+.dev-role {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+}
+
+.school {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.controls-elegant {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.ctrl-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Info Icons Matching Controls - Mini 3D Versions */
+.key-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    position: relative;
+
+    /* 3D Cyan Style (Mini) */
+    background: linear-gradient(180deg, rgba(0, 242, 255, 0.15), rgba(0, 242, 255, 0.05));
+    border: 1px solid rgba(0, 242, 255, 0.4);
+    color: #00f2ff;
+    box-shadow:
+        0 3px 0 rgba(0, 242, 255, 0.3),
+        0 4px 10px rgba(0, 0, 0, 0.3),
+        inset 0 0 8px rgba(0, 242, 255, 0.1);
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.8);
+}
+
+/* Purple Tweak for Rotate icon in info */
+.ctrl-group:nth-child(2) .key-icon {
+    background: linear-gradient(180deg, rgba(188, 19, 254, 0.15), rgba(188, 19, 254, 0.05));
+    border: 1px solid rgba(188, 19, 254, 0.4);
+    color: #bc13fe;
+    box-shadow:
+        0 3px 0 rgba(188, 19, 254, 0.3),
+        0 4px 10px rgba(0, 0, 0, 0.3),
+        inset 0 0 8px rgba(188, 19, 254, 0.1);
+    text-shadow: 0 0 8px rgba(188, 19, 254, 0.8);
+}
+
+.action-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Info Link */
+.dev-name-large {
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.dev-name-large:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Theme Swatches Redesign */
+#theme-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0 30px 0;
+    /* More space bottom for close button */
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+
+.theme-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    /* Soft square */
+    border: none;
+    background: var(--btn-color);
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.theme-btn::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 16px;
+    border: 2px solid var(--btn-color);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.theme-btn.active {
+    transform: scale(0.9);
+}
+
+.theme-btn.active::after {
+    opacity: 1;
+    box-shadow: 0 0 15px var(--btn-color);
+}
+
+/* Settings Item Spacing */
+/* Install Guide Styling */
+.install-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+    text-align: left;
+}
+
+.guide-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.guide-section h4 {
+    color: var(--accent-color);
+    margin-bottom: 8px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.os-icon {
+    font-size: 1.2rem;
+}
+
+.guide-section p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 10px;
+}
